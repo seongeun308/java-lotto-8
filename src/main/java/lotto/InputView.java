@@ -23,4 +23,11 @@ public class InputView {
 
         return inputParser.parseWinningNumbers(winningNumbersInput);
     }
+
+    public int readBonusNumber() {
+        System.out.println("보너스 번호를 입력해 주세요.");
+        String bonusNumberInput = Console.readLine();
+
+        return inputParser.parseBonusNumber(bonusNumberInput);
+    }
 }

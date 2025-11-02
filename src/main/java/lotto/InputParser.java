@@ -21,6 +21,12 @@ public class InputParser {
         return parseNumbers(tokens);
     }
 
+    public int parseBonusNumber(String input) {
+        validateNotBlank(input);
+
+        return parseNumber(input);
+    }
+
     private int[] parseNumbers(String[] values) {
         return Arrays.stream(values)
                 .mapToInt(this::parseNumber)

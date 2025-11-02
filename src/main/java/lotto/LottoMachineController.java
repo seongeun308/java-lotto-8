@@ -24,5 +24,6 @@ public class LottoMachineController {
         System.out.println();
 
         int[] winningNumbers = inputView.readWinningNumbers();
+        int bonusNumber = inputView.readBonusNumber();
     }
 }
