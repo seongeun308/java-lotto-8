@@ -14,4 +14,12 @@ public class Lottos {
     public int getQuantity() {
         return quantity;
     }
+
+    @Override
+    public String toString() {
+        List<String> result = lottos.stream()
+                .map(Lotto::toString)
+                .toList();
+        return String.join("\n", result);
+    }
 }

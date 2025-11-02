@@ -19,5 +19,7 @@ public class LottoMachineController {
         Lottos lottos = lottoMachine.createLottos(amountPaid);
 
         outputView.printQuantity(lottos.getQuantity());
+        System.out.println();
+        outputView.printLottos(lottos);
     }
 }

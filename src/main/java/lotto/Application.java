@@ -5,9 +5,12 @@ public class Application {
         InputParser inputParser = new InputParser();
         InputView inputView = new InputView(inputParser);
         LottoMachine lottoMachine = new LottoMachine();
+        OutputView outputView = new OutputView();
+
         LottoMachineController lottoMachineController = new LottoMachineController(
                 inputView,
-                lottoMachine);
+                lottoMachine,
+                outputView);
 
         lottoMachineController.run();
     }
