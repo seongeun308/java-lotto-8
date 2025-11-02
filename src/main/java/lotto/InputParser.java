@@ -1,7 +1,7 @@
 package lotto;
 
 public class InputParser {
-    
+
     public int parseAmountPaid(String input) {
         validateNotBlank(input);
 

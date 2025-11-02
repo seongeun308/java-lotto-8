@@ -16,12 +16,12 @@ class InputParserTest {
     @Test
     void 로또_금액이_숫자가_아니면_IllegalArgumentException_발생() {
         assertAll(
-            () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid("a")),
-            () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid("/")),
-            () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid("\n")),
-            () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid(null)),
-            () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid(" ")),
-            () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid(""))
+                () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid("a")),
+                () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid("/")),
+                () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid("\n")),
+                () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid(null)),
+                () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid(" ")),
+                () -> assertThrows(IllegalArgumentException.class, () -> inputParser.parseAmountPaid(""))
         );
     }
 
