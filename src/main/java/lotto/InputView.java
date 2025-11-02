@@ -16,4 +16,11 @@ public class InputView {
 
         return inputParser.parseAmountPaid(amountPaidInput);
     }
+
+    public int[] readWinningNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        String winningNumbersInput = Console.readLine();
+
+        return inputParser.parseWinningNumbers(winningNumbersInput);
+    }
 }

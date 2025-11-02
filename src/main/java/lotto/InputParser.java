@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.Arrays;
+
 public class InputParser {
 
     public int parseAmountPaid(String input) {
@@ -9,6 +11,20 @@ public class InputParser {
         validatePositive(amountPaid);
 
         return amountPaid;
+    }
+
+    public int[] parseWinningNumbers(String input) {
+        validateNotBlank(input);
+
+        String[] tokens = input.split(",");
+
+        return parseNumbers(tokens);
+    }
+
+    private int[] parseNumbers(String[] values) {
+        return Arrays.stream(values)
+                .mapToInt(this::parseNumber)
+                .toArray();
     }
 
     private void validatePositive(int num) {

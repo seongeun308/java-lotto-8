@@ -21,5 +21,8 @@ public class LottoMachineController {
         outputView.printQuantity(lottos.getQuantity());
         System.out.println();
         outputView.printLottos(lottos);
+        System.out.println();
+
+        int[] winningNumbers = inputView.readWinningNumbers();
     }
 }
