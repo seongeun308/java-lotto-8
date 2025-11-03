@@ -27,5 +27,9 @@ public class OutputView {
                 rankCount);
         System.out.println(format);
     }
+
+    public void printProfitRate(double profitRate) {
+        System.out.println(String.format("총 수익률은 %.1f%%입니다.", profitRate));
+    }
 }
 

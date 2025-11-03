@@ -29,6 +29,12 @@ public class LottoMachineController {
         int bonusNumber = inputView.readBonusNumber();
 
         Map<LottoRank, Integer> winningResults = lottoMachine.calculateWinning(lottos, winningNumbers, bonusNumber);
+        System.out.println();
         outputView.printResult(winningResults);
+        System.out.println();
+
+        double profitRate = lottoMachine.calculateProfitRate(winningResults, amountPaid);
+        System.out.println();
+        outputView.printProfitRate(profitRate);
     }
 }

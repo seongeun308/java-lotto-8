@@ -38,6 +38,13 @@ public class LottoMachine {
         return winningResults;
     }
 
+    public double calculateProfitRate(Map<LottoRank, Integer> winningResults, int amountPaid) {
+        double totalPrize = winningResults.entrySet().stream()
+                .mapToDouble(entry -> entry.getKey().getPrize() * entry.getValue())
+                .sum();
+        return totalPrize / amountPaid * 100;
+    }
+
     private Lotto createLotto() {
         List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
         return new Lotto(numbers);
