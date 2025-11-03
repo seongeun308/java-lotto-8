@@ -22,4 +22,14 @@ public class Lottos {
                 .toList();
         return String.join("\n", result);
     }
+
+    public List<MatchedResult> getMatchedResults(int[] winningNumbers, int bonusNumber) {
+        return lottos.stream()
+                .map(lotto -> {
+                    int count = lotto.countMatches(winningNumbers);
+                    boolean isMatch = lotto.isMatchedBonus(bonusNumber);
+                    return new MatchedResult(count, isMatch);
+                })
+                .toList();
+    }
 }

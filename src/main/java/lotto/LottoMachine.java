@@ -2,7 +2,9 @@ package lotto;
 
 import camp.nextstep.edu.missionutils.Randoms;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.IntStream;
 
 public class LottoMachine {
@@ -20,8 +22,26 @@ public class LottoMachine {
         return new Lottos(lottos);
     }
 
+    public Map<LottoRank, Integer> calculateWinning(Lottos lottos, int[] winningNumbers, int bonusNumber) {
+        List<MatchedResult> matchedResults = lottos.getMatchedResults(winningNumbers, bonusNumber);
+
+        Map<LottoRank, Integer> winningResults = new HashMap<>();
+        for (MatchedResult result : matchedResults) {
+            LottoRank rank = LottoRank.find(result.getCountMatches(), result.isMatchedBonus());
+            if (winningResults.containsKey(rank)) {
+                int rankCount = winningResults.get(rank);
+                winningResults.put(rank, ++rankCount);
+            } else {
+                winningResults.put(rank, 1);
+            }
+        }
+        return winningResults;
+    }
+
     private Lotto createLotto() {
         List<Integer> numbers = Randoms.pickUniqueNumbersInRange(1, 45, 6);
         return new Lotto(numbers);
     }
+
+
 }

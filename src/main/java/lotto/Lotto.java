@@ -1,6 +1,9 @@
 package lotto;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 public class Lotto {
     private final List<Integer> numbers;
@@ -19,5 +22,19 @@ public class Lotto {
     @Override
     public String toString() {
         return numbers.toString();
+    }
+
+    public int countMatches(int[] winningNumbers) {
+        Set<Integer> numberDict = Arrays.stream(winningNumbers)
+                .boxed()
+                .collect(Collectors.toSet());
+
+        return (int) numbers.stream()
+                .filter(numberDict::contains)
+                .count();
+    }
+
+    public boolean isMatchedBonus(int bonusNumber) {
+        return numbers.contains(bonusNumber);
     }
 }

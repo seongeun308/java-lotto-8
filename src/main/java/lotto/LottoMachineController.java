@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.Map;
+
 public class LottoMachineController {
 
     private final InputView inputView;
@@ -25,5 +27,8 @@ public class LottoMachineController {
 
         int[] winningNumbers = inputView.readWinningNumbers();
         int bonusNumber = inputView.readBonusNumber();
+
+        Map<LottoRank, Integer> winningResults = lottoMachine.calculateWinning(lottos, winningNumbers, bonusNumber);
+        outputView.printResult(winningResults);
     }
 }
