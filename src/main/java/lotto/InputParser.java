@@ -35,7 +35,7 @@ public class InputParser {
 
     private void validatePositive(int num) {
         if (num < 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("[ERROR] 양수가 아닙니다.");
         }
     }
 
@@ -43,13 +43,13 @@ public class InputParser {
         try {
             return Integer.parseInt(input);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("[ERROR] 숫자가 아닙니다.");
         }
     }
 
     private void validateNotBlank(String input) {
         if (input == null || input.isBlank()) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("[ERROR] null 또는 빈값입니다.");
         }
     }
 }
